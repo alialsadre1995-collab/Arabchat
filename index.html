@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>شات الوطن العربي</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h13a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm1 2v5h12V7H4Zm17 2h2v6a2 2 0 0 1-2 2h-3v3l-4-3h-3v-2h8a2 2 0 0 0 2-2Z"/></svg>
+      <span>شات الوطن العربي</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login" class="card">
+      <h1>دخول</h1>
+      <input id="nick" placeholder="الاسم المستعار" dir="ltr" maxlength="20">
+      <input id="admin" placeholder="رمز المشرف (اختياري)" dir="ltr" maxlength="32">
+      <button id="enter">دخول الغرفة</button>
+    </section>
+
+    <section id="chat" class="hidden">
+      <div class="topbar">
+        <div id="roomname">#الوطن_العربي</div>
+        <div class="users"><span>المتواجدون</span> <span id="count">0</span></div>
+      </div>
+
+      <ul id="msgs" class="msgs"></ul>
+
+      <div class="input">
+        <input id="text" placeholder="اكتب رسالة… أو أمر مثل /who /kick Nick /ban Nick /banip 1.2.3.4">
+        <button id="send" aria-label="إرسال">➤</button>
+      </div>
+
+      <div class="nicksheet hidden" id="nicksheet">
+        <div class="sheet-head">
+          <b>قائمة النكات</b>
+          <button id="closeSheet">✕</button>
+        </div>
+        <ul id="nicklist"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
